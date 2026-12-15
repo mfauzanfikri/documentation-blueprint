@@ -1,17 +1,34 @@
-# Monolith Roadmap - Product Catalog Monolith
-
-**Boundary:** `product-catalog-monolith`
-**Status:** active Execution Plan
-
-This unified monolith roadmap tracks future-oriented technical tasks for the monolith. Completed tasks are documented in `CHANGELOG.md`.
-
+---
+document_id: ROADMAP
+document_type: roadmap
+namespace: monolith
+document_version: "1.0"
+blueprint_version: 6
 ---
 
-## Active & Planned Implementation Tasks
+# Monolith scope ownership
 
-| Verification Criteria ID | User Story ID | Boundary Role | Product Version | MVP ID | Task Description | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| <a id="ML-US-CAT-01-004"></a>`ML-US-CAT-01-004` | `US-CAT-01` | requirement_owner | 1.0 | - | Implement soft-deletion service logic (setting `deleted_at` timestamp) instead of executing raw database `DELETE`. | planned |
-| <a id="ML-US-CAT-01-006"></a>`ML-US-CAT-01-006` | `US-CAT-01` | requirement_owner | 1.0 | - | Create a Category Tree view using recursion to display hierarchical relationships up to 3 levels deep. | planned |
-| <a id="ML-US-PROD-01-003"></a>`ML-US-PROD-01-003` | `US-PROD-01` | requirement_owner | 1.0 | - | Build `POST /api/products` endpoint verifying that the assigned `category_id` exists and is not soft-deleted. | planned |
-| <a id="ML-US-PROD-01-005"></a>`ML-US-PROD-01-005` | `US-PROD-01` | requirement_owner | 1.0 | - | Create a Product Creation Form with a Category selector dropdown that filters out inactive/soft-deleted categories. | planned |
+| Criterion | Scope | Requirement | Role |
+| --- | --- | --- | --- |
+| `monolith::VC-001` | `catalog::PROD-CATALOG` | `catalog::FR-002-03` | `requirement_owner` |
+| `monolith::VC-002` | `catalog::PROD-CATALOG` | `inventory::FR-INV-001-01` | `requirement_owner` |
+
+## Maintenance planning snapshot
+
+Plan the active-category fix against the already released direct product scope. The separate maintenance target is shown in the [Changelog](CHANGELOG.md).
+
+```yaml
+work:
+  - id: "monolith::VC-003"
+    scope: "monolith-category-hotfix"
+    source_scope: "catalog::PROD-CATALOG"
+    supported_product_version: "1.0"
+    kind: "hotfix"
+    state: "planned"
+    planned_sequence: 3
+    target_version: "1.0.1"
+    feature: "catalog::F-002"
+    feature_version: "v1.0"
+    requirement: "catalog::FR-002-03"
+    candidate_builds: ["catalog-monolith-ci-122"]
+```

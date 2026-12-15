@@ -1,0 +1,32 @@
+openapi: "3.1.0"
+info:
+  title: Supplier category lookup
+  version: "2"
+  description: Local contract for the single supplier operation consumed by the Catalog backend.
+x-owner: Catalog Integration team
+x-source: Synthetic supplier payload fixtures
+x-provider-version: "v1"
+paths:
+  /categories/{categoryId}:
+    get:
+      operationId: getCategory
+      parameters:
+        - name: categoryId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Supplier category state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [category_id, archived_at]
+                properties:
+                  category_id:
+                    type: integer
+                  archived_at:
+                    type: [string, "null"]
+                    description: Archive timestamp. A null value indicates a non-archived category.

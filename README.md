@@ -12,13 +12,14 @@ This repository serves strictly as a **central master distributor** for document
 
 For all rules and instructions regarding how to structure, write, and version documentation inside individual projects, go directly to the active blueprint:
 
-* **[Active Master Blueprint (Version 5)](./00_Documentation_Blueprint.md):** The authoritative specification detailing the Feature Catalogue, Semantic Feature Versioning (`MAJOR.MINOR`), optional MVP scoping, collapsed no-MVP mode, Functional Requirements Document (FRD), machine-validated structural traceability (retiring manual Requirement Mapping), partitioned technical documentation (Architecture & Technical Standards), `METADATA.md` declarative project mapping, execution boundaries, compatibility metadata, validation rules, and AI consumption sequence.
-* **Active Reference Examples:** Fully compliant active reference implementations conforming to the current active Version 5 blueprint:
+* **[Version 6 Master Blueprint (Unreleased)](./00_Documentation_Blueprint.md):** Covers feature and delivery scope, maintenance, release and deployment evidence, the project registry, and official Database Schema and External API contracts.
+* **Version 6 Reference Examples:**
   * **[Pattern A: Multi-Repository Layout](./example/pattern-a-multi-repo/):** Decoupled specification and execution-boundary repositories.
   * **[Pattern B: Single-Repository Monorepo Layout](./example/pattern-b-monorepo/):** Central `/docs/` specs with multiple execution boundaries under one workspace.
   * **[Pattern C: Single-Repository Monolith Layout](./example/pattern-c-monolith/):** Central `/docs/` specs and one deployable monolith execution boundary demonstrating collapsed no-MVP mode.
-  * **[Distributed Specification Boundaries](./example/distributed-specification-boundaries/):** V5 example showing multiple Specification Boundaries, collision-safe story identities, product-level aggregation, and shared execution boundaries.
-  * **[Domain-Distributed Workspace Layout](./example/workspace-domain-distributed/):** Variant of Pattern B showing domain-distributed specification boundaries (`inventory/`, `finance/`) with workspace-level blueprint authority and non-authoritative references.
+  * **[Distributed Specification Boundaries](./example/distributed-specification-boundaries/):** Catalog and Inventory specs under `product-docs/` with separate namespaces and shared execution boundaries.
+  * **[Domain-Distributed Workspace Layout](./example/workspace-domain-distributed/):** Catalog and Inventory specs at the workspace root with a shared registry, blueprint, and execution boundaries.
+* **Optional V6 Tooling:** The [Python initializer](./scripts/init_blueprint.py) bootstraps project documentation. The [Python validator](./scripts/validate_blueprint.py) checks the registry and artifact references. Install the validator's [PyYAML dependency](./scripts/requirements-validator.txt) before running it.
 * **[Archived Blueprint Directory](./archive/):** Frozen historical major versions of the blueprint framework and their corresponding example codebases.
 
 ---
@@ -27,12 +28,12 @@ For all rules and instructions regarding how to structure, write, and version do
 
 This repository is structured as follows, adhering to explicit naming conventions for active versus archived examples:
 
-* **Active Example Convention:** Conforming to the active blueprint patterns under `./example/pattern-<name>/`.
+* **Active Example Convention:** Each reference layout has its own directory under `./example/`.
 * **Archived Example Convention:** Frozen at `./archive/v<major>/v<major>_example_service/`.
 
 ```text
 documentation-blueprint/
-├── 00_Documentation_Blueprint.md  # Active master blueprint framework (Version 5)
+├── 00_Documentation_Blueprint.md  # Version 6 master (unreleased)
 ├── CHANGELOG.md                  # Central history of framework upgrades (Major-only)
 ├── README.md                     # Repository entrypoint guide (this file)
 ├── example/                      # Container for active reference implementations
@@ -41,11 +42,13 @@ documentation-blueprint/
 │   ├── pattern-b-monorepo/       # Pattern B: Monorepo reference example
 │   ├── pattern-c-monolith/       # Pattern C: Monolith reference example (Collapsed MVP)
 │   └── workspace-domain-distributed/ # Domain-Distributed Monorepo reference example
-└── archive/                      # Historical archive directory
-    ├── v1/                       # Archive of Version 1 standard
-    ├── v2/                       # Archive of Version 2 standard
-    ├── v3/                       # Archive of Version 3 standard
-    └── v4/                       # Archive of Version 4 standard
+├── archive/                      # Frozen versions and their reference examples
+│   ├── v1/
+│   ├── v2/
+│   ├── v3/
+│   ├── v4/
+│   └── v5/
+└── scripts/                      # Initializer, validator, and validator dependency
 ```
 
 ---
@@ -56,14 +59,19 @@ To bootstrap a new project from one of the reference examples, follow these step
 
 | Step | Action |
 | :--- | :--- |
-| 1 | **Pick your pattern.** Choose the layout that matches your product and execution topology (Pattern A, B, C, or Domain-Distributed). |
-| 2 | **Copy the example folder** into your new repository or workspace root. |
-| 3 | **Rename all placeholders.** Replace `product-catalog-*` and placeholder product names with your own product and boundary names across paths, headings, and content. |
-| 4 | **Sync the blueprint copy.** Replace the `00_Documentation_Blueprint.md` inside `docs/` or `v5-docs/` with a fresh copy of the current root `00_Documentation_Blueprint.md` from this repository. |
-| 5 | **Initialize documentation topology & `METADATA.md`.** Capture the specification topology, MVP mode (`enabled` vs. `collapsed`), execution boundaries, deployability, and ownership model in root `METADATA.md`. |
-| 6 | **Fill in the specs.** Work through `01_BRD.md` -> `02_PRD.md` -> `03_Feature_Catalogue.md` -> [`docs/mvp/MVP-001.md`] -> `docs/frd/FRD-001.md` -> `06_User_Stories.md` -> `07_Architecture.md` -> `08_Technical_Standards.md` following the development workflow defined in the blueprint. |
-| 7 | **Assign Verification Criteria IDs.** Populate execution-boundary `ROADMAP.md` files with stable IDs scoped by boundary before starting implementation. |
-| 8 | **Validate structural traceability and metadata.** Ensure all parent-child relationships resolve deterministically without manual mapping tables before treating generated artifacts as reliable. |
+| 1 | **Pick a layout.** Choose Pattern A, B, C, distributed specification boundaries, or the domain-distributed workspace. |
+| 2 | **Bootstrap your project.** Run the optional initializer in the project root, or in the specification repository for Pattern A. The command below installs the V6 master under `docs/` and creates the metadata and adoption summary. |
+| 3 | **Adapt the example.** Use the selected layout as a reference. Replace example IDs, paths, targets, and simulated evidence with your project's own records. Pattern A uses separate specification, backend, and frontend checkouts. |
+| 4 | **Fill in the registry and specs.** Record adoption choices, artifact paths, and execution boundaries in root `METADATA.md`. Use an MVP or direct product scope to select feature versions from the Catalogue. Use FRDs for behavior and requirements. |
+| 5 | **Record ownership and validate.** Assign verification criteria in the owning boundary's `ROADMAP.md`. Run the validator on root `METADATA.md`, supplying `--checkout REPOSITORY=PATH` for referenced checkouts as needed. |
+
+For an existing monorepo with MVPs, run this from the destination project root. Replace `/path/to/distributor` with the path to this checkout.
+
+```console
+python "/path/to/distributor/scripts/init_blueprint.py" --adoption brownfield --topology monorepo --mvp-mode enabled
+```
+
+To validate the reference examples as supplied, use a distributor checkout that contains the V5 Git history pinned in their approval and release records.
 
 ### Pattern Selection Guide
 
@@ -114,8 +122,8 @@ To officially publish the new centralized standard:
 
 ## Current Release State
 
-* **Active Specification Version:** **Version 5**, as defined by the root master blueprint [00_Documentation_Blueprint.md](./00_Documentation_Blueprint.md).
-* **Active Reference Examples:** Fully conform to Version 5 standards across the layout patterns, the distributed-specification focused example, and the domain-distributed workspace example in [example/](./example/).
+* **Version 6 (Unreleased):** The candidate [master blueprint](./00_Documentation_Blueprint.md), [five reference layouts](./example/), and [unreleased changes](./CHANGELOG.md#6---unreleased) are available in this working tree.
+* **Latest Published Release (Version 5):** The master and examples from tag `v5` are preserved in [archive/v5/](./archive/v5/).
 * **Archived Release (Version 4):** Framework Version 4 is frozen and archived inside [archive/v4/](./archive/v4/).
 * **Archived Release (Version 3):** Framework Version 3 is frozen and archived inside [archive/v3/](./archive/v3/).
 * **Archived Release (Version 2):** Framework Version 2 is frozen and archived inside [archive/v2/](./archive/v2/).
@@ -125,7 +133,7 @@ To officially publish the new centralized standard:
 
 ## Framework Versioning Rules
 
-The central blueprint framework itself adheres strictly to **Major-only versioning** (e.g. `1`, `2`, `3`, `4`, `5`).
+The central blueprint framework uses **Major-only versioning** (e.g. `5`, `6`).
 
 * **No Minor or Patch Segments:** Minor segments such as `X.Y` or `X.Y.Z` are never used for the blueprint framework. Formatting adjustments, typographic corrections, or minor clarifications are made directly in-place without version increments.
 * **Separation of Concerns:** Any other versioning systems used by individual projects, Product Versions, or Boundary Versions are defined and governed exclusively within the active [00_Documentation_Blueprint.md](./00_Documentation_Blueprint.md). This repository `README.md` does not duplicate or redefine those implementation rules.
@@ -135,7 +143,7 @@ The central blueprint framework itself adheres strictly to **Major-only versioni
 ## Metadata & Copyright
 
 * **Framework:** Product-Centric Specs & Execution Boundary Documentation Framework
-* **Current Version:** Version 5 (Major-only)
+* **Release Candidate:** Version 6 (Unreleased)
 * **Author:** [@mfauzanfikri](https://github.com/mfauzanfikri)
 * **License:** MIT
 * **Copyright:** (c) 2026 mfauzanfikri. All rights reserved.

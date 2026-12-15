@@ -1,15 +1,34 @@
-# Backend Roadmap - Product Catalog Service
-
-**Boundary:** `product-catalog-backend`
-**Status:** active Execution Plan
-
-This active roadmap tracks future-oriented backend implementation tasks and verification criteria. Completed tasks are documented in the codebase `CHANGELOG.md`.
-
+---
+document_id: ROADMAP
+document_type: roadmap
+namespace: backend
+document_version: "1.0"
+blueprint_version: 6
 ---
 
-## Active & Planned Implementation Tasks
+# Backend scope ownership
 
-| Verification Criteria ID | User Story ID | Boundary Role | Product Version | MVP ID | Task Description | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| <a id="BE-US-CAT-01-004"></a>`BE-US-CAT-01-004` | `US-CAT-01` | requirement_owner | 1.0 | MVP-001 | Implement soft-deletion service logic (setting `deleted_at` timestamp) instead of executing raw database `DELETE`. | planned |
-| <a id="BE-US-PROD-01-003"></a>`BE-US-PROD-01-003` | `US-PROD-01` | requirement_owner | 1.0 | MVP-001 | Build `POST /api/products` endpoint verifying that the assigned `category_id` exists and is not soft-deleted. | planned |
+| Criterion | Scope | Requirement | Role |
+| --- | --- | --- | --- |
+| `backend::VC-001` | `catalog::MVP-001` | `catalog::FR-002-03` | `requirement_owner` |
+| `backend::VC-002` | `catalog::MVP-002` | `catalog::FR-004` | `requirement_owner` |
+
+## Maintenance planning snapshot
+
+The patch was planned while the next beta was running on staging. Product version `1.0` was already released under MVP-001. The independent maintenance scope restores the same approved behavior. See the [released patch](CHANGELOG.md).
+
+```yaml
+work:
+  - id: "backend::VC-003"
+    scope: "catalog-category-hotfix"
+    source_scope: "catalog::MVP-001"
+    supported_product_version: "1.0"
+    kind: "hotfix"
+    state: "planned"
+    planned_sequence: 3
+    target_version: "1.0.1"
+    feature: "catalog::F-002"
+    feature_version: "v1.0"
+    requirement: "catalog::FR-002-03"
+    candidate_builds: ["catalog-backend-ci-183", "catalog-backend-ci-184"]
+```

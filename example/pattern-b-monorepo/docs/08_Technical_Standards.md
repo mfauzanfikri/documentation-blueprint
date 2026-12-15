@@ -1,54 +1,14 @@
 ---
 document_id: TECHNICAL-STANDARDS
 document_type: technical_standards
+namespace: catalog
 document_version: "1.0"
-blueprint_version: 5
-product_id: PROD-CATALOG
-product_version: "1.0"
+blueprint_version: 6
 status: active
-scope:
-  kind: product
-  id: PROD-CATALOG
-authority: technical_standards
-owner: Engineering Standards Committee
-last_updated: "2026-09-09"
----
-# Technical Standards - Product Catalog Service
-
-**Version:** 1.0
-**Status:** active
-
-This document defines authoritative, workspace-wide technical standards that all execution boundary implementations must follow.
-
 ---
 
-## 1. API Conventions
-* **URI Formatting:** Lowercase, plural nouns for resources (e.g., `/api/categories`, `/api/products`).
-* **HTTP Status Codes:**
-  - `200 OK`: Successful retrieval or modification.
-  - `201 Created`: Resource successfully persisted.
-  - `400 Bad Request`: Malformed JSON or syntax errors.
-  - `409 Conflict`: Unique constraint violation (e.g., duplicate slug or SKU).
-  - `422 Unprocessable Entity`: Semantic validation failure (e.g., negative price, category depth > 3).
-  - `500 Internal Server Error`: Unhandled server exception.
-* **Standard Error Payload:**
-  ```json
-  {
-    "error": {
-      "code": "VALIDATION_FAILED",
-      "message": "The submitted payload failed validation",
-      "details": [
-        { "field": "base_price", "issue": "Price must be greater than zero" }
-      ],
-      "correlation_id": "req-987654"
-    }
-  }
-  ```
+# Catalog versioning policy
 
-## 2. Input Validation Rules
-* Route parameters and request bodies must be validated at the transport boundary using NestJS DTO class-validators.
-* Raw un-sanitized strings must never reach database query builders.
+Use `vMAJOR.MINOR` for feature definitions and `MAJOR.MINOR.PATCH` for deployable boundaries. A backward-compatible addition to expected feature behavior increments the feature minor version. A breaking behavior change increments the feature major version. Editorial FRD changes affect only the document revision. A patch that restores the approved behavior retains the feature definition version.
 
-## 3. Reliability & Idempotency Rules
-* Any POST endpoint creating catalog master records accepts an optional `Idempotency-Key` header.
-* Duplicate submissions within 60 seconds with identical idempotency keys return the cached 201 response.
+The delivery scope owns target boundary versions. Catalogue rows mirror the relevant targets. During a prerelease, `1.2.0-beta.1` and `1.2.0-beta.2` are different build versions for target `1.2.0`. If the target is revised, retain the previous build identities and record the new target on the scope before updating the Catalogue rows.

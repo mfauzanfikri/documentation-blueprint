@@ -1,22 +1,62 @@
-# Execution Boundary Changelog - product-catalog-frontend
-
-All notable technical changes, optimizations, and bug fixes implemented in the **product-catalog-frontend** boundary are recorded here.
-This deployable boundary tracks changes via **Boundary Versions (SemVer)**.
-
+---
+document_id: CHANGELOG
+document_type: changelog
+namespace: frontend
+document_version: "1.0"
+blueprint_version: 6
 ---
 
-## [1.0.0] - 2026-06-01
+# Frontend Changelog — Stage B example
 
-### Compatibility Declaration
-* **Compatible Product Versions:** `1.0`
+These simulated release records preserve the Catalog baseline from the [approved source scope](../../docs/mvp/MVP-001.md). The [verification records](../../docs/VERIFICATION.md) identify the tested build combination. The release sequence is independent of installation.
 
-### Released Verification Criteria
-* **Technical implementation support for Category UI Components (US-CAT-01):**
-  * <a id="FE-US-CAT-01-001"></a>**[FE-US-CAT-01-001]** (Story: US-CAT-01, role: supporting_boundary) Illustrates a released criterion for TypeScript interfaces Category and CreateCategoryInput representing catalog data structures (evidence: documentation-example; commit: eb00ef5).
-  * <a id="FE-US-CAT-01-003"></a>**[FE-US-CAT-01-003]** (Story: US-CAT-01, role: supporting_boundary) Illustrates a released criterion for New Category React modal form using React Hook Form and Zod to validate name/slug constraints (evidence: documentation-example; commit: eb00ef5).
-* **Technical implementation support for Product UI Components (US-PROD-01):**
-  * <a id="FE-US-PROD-01-001"></a>**[FE-US-PROD-01-001]** (Story: US-PROD-01, role: supporting_boundary) Illustrates a released criterion for product list table displaying SKU, Name, Base Price, and Category status badges (evidence: documentation-example; commit: eb00ef5).
-  * <a id="FE-US-PROD-01-003"></a>**[FE-US-PROD-01-003]** (Story: US-PROD-01, role: supporting_boundary) Illustrates a released criterion for client-side validation logic forcing users to enter a numeric value > 0 for base_price before form submission (evidence: documentation-example; commit: eb00ef5).
+## 1.0.0
 
-### Added
-* Initial frontend application release.
+Deliver stock room authorization.
+
+## 1.0.1
+
+Refresh the client runtime and retain stock room behavior.
+
+```yaml
+boundary: "frontend"
+releases:
+  - version: "1.0.0"
+    build: "catalog-frontend-ci-100"
+    sequence: 1
+    scope: "catalog::MVP-001"
+    approval_scope: "catalog::MVP-001"
+    product_version: "1.0"
+    change: "Deliver stock room authorization."
+    features:
+      - id: "inventory::F-INV-001"
+        version: "v1.0"
+        frd:
+          id: "inventory::FRD-INV-001"
+          repository: "documentation-blueprint"
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: "example/workspace-domain-distributed/inventory/frd/FRD-001.md"
+          requirement: "inventory::FR-INV-001-01"
+    verification:
+      - criterion: "frontend::VC-001"
+        evidence: "catalog-baseline"
+  - version: "1.0.1"
+    build: "catalog-frontend-ci-109"
+    sequence: 4
+    scope: "inventory-runtime-refresh"
+    approval_scope: "catalog::MVP-001"
+    product_version: "1.0"
+    change: "Refresh the client runtime and retain stock room behavior."
+    features:
+      - id: "inventory::F-INV-001"
+        version: "v1.0"
+        frd:
+          id: "inventory::FRD-INV-001"
+          repository: "documentation-blueprint"
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: "example/workspace-domain-distributed/inventory/frd/FRD-001.md"
+          requirement: "inventory::FR-INV-001-01"
+    verification:
+      - criterion: "frontend::VC-002"
+        evidence: "catalog-maintenance-pair"
+```

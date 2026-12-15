@@ -1,39 +1,14 @@
 ---
-document_id: TECHNICAL-STANDARDS-ENTERPRISE
+document_id: TECHNICAL-STANDARDS
 document_type: technical_standards
+namespace: catalog
 document_version: "1.0"
-blueprint_version: 5
-product_id: MULTI-PRODUCT
-product_ids:
-  - PROD-INVENTORY
-  - PROD-FINANCE
-product_version: "1.0"
+blueprint_version: 6
 status: active
-scope:
-  kind: workspace
-  id: WS-ENTERPRISE
-authority: technical_standards
-owner: Standards Committee
-last_updated: "2026-09-12"
----
-# Technical Standards - Enterprise Workspace
-
-**Workspace:** `WS-ENTERPRISE`
-**Version:** 1.0
-**Status:** active
-
 ---
 
-## 1. Shared Engineering Standards
-* All deployable services in `apps/` must expose standard health-check probes (`/healthz`).
-* Cross-domain event communication must strictly adopt CloudEvents envelope format.
+# Catalog versioning policy
 
-## 2. Domain-Specific Standards
+Use `vMAJOR.MINOR` for feature definitions and `MAJOR.MINOR.PATCH` for deployable boundaries. A backward-compatible addition to expected feature behavior increments the feature minor version. A breaking behavior change increments the feature major version. Editorial FRD changes affect only the document revision. A patch that restores the approved behavior retains the feature definition version.
 
-### 2.1 Inventory Domain Standards
-* All inventory modification endpoints must validate JWT claims for the `warehouse_manager` role.
-* Audit events must conform to CloudEvents standard with source `inventory.access_control`.
-
-### 2.2 Finance Domain Standards
-* All ledger mutation endpoints require a valid step-up MFA session token.
-* Tokens expire after 300 seconds of inactivity.
+The delivery scope owns target boundary versions. Catalogue rows mirror the relevant targets. During a prerelease, `1.2.0-beta.1` and `1.2.0-beta.2` are different build versions for target `1.2.0`. If the target is revised, retain the previous build identities and record the new target on the scope before updating the Catalogue rows.

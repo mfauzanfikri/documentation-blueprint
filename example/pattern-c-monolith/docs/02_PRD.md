@@ -1,46 +1,51 @@
 ---
 document_id: PRD-001
 document_type: prd
+namespace: catalog
 document_version: "1.0"
-blueprint_version: 5
-product_id: PROD-CATALOG-MONOLITH
-product_version: "1.0"
+blueprint_version: 6
 status: approved
-scope:
-  kind: product
-  id: PROD-CATALOG-MONOLITH
-authority: product
-owner: Product Management
-last_updated: "2026-09-09"
+target_versions:
+  monolith: "1.0.0"
+features:
+  - id: "catalog::F-002"
+    version: "v1.0"
+    requirements: ["catalog::FR-002-03"]
+  - id: "inventory::F-INV-001"
+    version: "v1.0"
+    requirements: ["inventory::FR-INV-001-01"]
+approval:
+  scope: "catalog::PROD-CATALOG"
+  features:
+    - id: "catalog::F-002"
+      version: "v1.0"
+      frds:
+        - id: "catalog::FRD-001"
+          repository: documentation-blueprint
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: example/pattern-c-monolith/docs/frd/FRD-001.md
+          requirements:
+            - id: "catalog::FR-002-03"
+              required_criteria: ["monolith::VC-001"]
+    - id: "inventory::F-INV-001"
+      version: "v1.0"
+      frds:
+        - id: "inventory::FRD-INV-001"
+          repository: documentation-blueprint
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: example/workspace-domain-distributed/inventory/frd/FRD-001.md
+          requirements:
+            - id: "inventory::FR-INV-001-01"
+              required_criteria: ["monolith::VC-002"]
 ---
-# Product Requirements Document (PRD) - Product Catalog Service
-**Version:** 1.0 (Stable Milestone)
-**Product Version:** 1.0
 
-## 1. Introduction & Product Goals
-The Product Catalog Service provides hierarchical classification (Categories) and catalog master details (Products) for the modular ERP platform. Its primary goal is to ensure highly structured product classification and valid SKU records for downstream inventory and checkout processes.
+# Catalog PRD — Direct product delivery
 
-## 2. Product Capabilities Overview
+Deliver active-category assignment in Catalog and stock room adjustment authorization in Inventory. The approved partial scope includes `catalog::FR-002-03` and `inventory::FR-INV-001-01`. Catalog pricing (`catalog::FR-002-02`) remains outside this delivery. The approval uses retained V5 Git revisions for the behavior baseline.
 
-| Capability ID | Capability Name | Description | Related BRD Objective |
-| :--- | :--- | :--- | :--- |
-| **PC-01** | Hierarchical Categorization | Enable nested category organization and taxonomy management up to 3 levels deep with clean URI slugging. | BO-02 |
-| **PC-02** | Product Master Lifecycle | Ensure authoritative SKU registration, positive decimal pricing, and active category assignment. | BO-01 |
+| Capability | Objective | Product outcome |
+| --- | --- | --- |
+| `catalog::PC-001` | `catalog::BO-001` | Editors assign products only to active categories. |
+| `inventory::PC-001` | `catalog::BO-002` | Unauthorized stock adjustments are rejected. |
 
-## 3. Product Capabilities & Scope
-* **In-Scope:**
-  * Categorization CRUD with recursive subcategory relations.
-  * Product CRUD with unique SKU validation and active category checks.
-  * Auto-slug generation for clean routing lookups.
-* **Out-of-Scope:**
-  * Catalog search indexes (e.g. Elasticsearch).
-  * Inventory stock tracking, pricing currencies, and sales tax calculations.
-
-## 4. User Journeys & Process Flows
-1. **Category Hierarchy Creation:** Merchandiser creates a root category (e.g. `Electronics`), then creates a subcategory (`Computers`) setting `parent_category_id` to the ID of `Electronics`.
-2. **Product Onboarding:** Merchandiser registers a product (e.g. name: `ThinkPad X1`, SKU: `LEN-TP-X1`, price: `1200.00`) and selects `Computers` category. If the category is soft-deleted, onboarding is blocked.
-
-## 5. UI/UX Figma & Wireframe References
-* **Figma Project Link:** `Not Provided`
-* **Wireframe / Prototype References:** `Not Provided`
-* **Design Guidelines:** Conforms to enterprise design standard patterns using clear classification dropdowns and active validation status indicators.
+[Business requirements](01_BRD.md) · [Feature definitions](03_Feature_Catalogue.md)

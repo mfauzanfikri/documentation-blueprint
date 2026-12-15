@@ -4,6 +4,24 @@ All notable changes to the Documentation Blueprint framework will be documented 
 
 ---
 
+## [6] - Unreleased
+
+### Added
+
+- Defined a maintenance workflow that records hotfixes, adjustments, and technical upgrades against supported baselines while preserving delivery approvals. Boundary Changelogs record actual releases, and deployment events record installed versions and rollback.
+- Added official Database Schema and External API Contract artifacts. FRDs reference the contract revisions, SQL objects, and API operations used by their requirements.
+- Added an optional Python validator for registry metadata, allowed values, ownership, and active and Git-pinned references. Added an optional Python initializer for the master, adoption summary, empty `METADATA.md`, roadmaps, and managed `AGENTS.md` navigation.
+
+### Changed
+
+- Made FRDs long-lived behavior specifications. An MVP or direct product scope can select feature definition versions from the Catalogue and pin requirements across several FRDs.
+- Recorded target versions per execution boundary in delivery scopes and the Feature Catalogue. Project standards define their version formats, increment rules, and prerelease conventions.
+- Standardized new IDs within namespaces and defined qualified references between artifacts in the same project. The project registry combines a YAML registry with a readable Markdown summary.
+- Updated the five reference layouts to V6, including Pattern A across separate repositories and both distributed layouts.
+- Archived the Version 5 master and reference examples from tag `v5` under `archive/v5/`.
+
+---
+
 ## [5] - 2026-09-09
 ### Added
 - **Feature Catalogue as a first-class product entity** (`03_Feature_Catalogue.md`) serving as the product-wide inventory, stable identity authority (`F-XXX`), history log, and version registry across the entire product lifecycle.

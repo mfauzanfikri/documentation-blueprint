@@ -1,27 +1,80 @@
-# Execution Boundary Changelog - Product Catalog Monolith
-
-All notable technical changes, optimizations, and bug fixes implemented in the **product-catalog-monolith** boundary are recorded here.
-This deployable boundary tracks changes via **Boundary Versions (SemVer)**.
-
+---
+document_id: CHANGELOG
+document_type: changelog
+namespace: monolith
+document_version: "1.0"
+blueprint_version: 6
 ---
 
-## [1.0.0] - 2026-06-01
+# Monolith Changelog — Stage B example
 
-### Compatibility Declaration
-* **Compatible Product Versions:** `1.0`
+These simulated release records preserve the Catalog baseline from the [approved source scope](docs/02_PRD.md). The [verification records](docs/VERIFICATION.md) identify the tested build combination. The release sequence is independent of installation.
 
-### Released Verification Criteria
-* **Technical implementation support for Category Management (US-CAT-01):**
-  * <a id="ML-US-CAT-01-001"></a>**[ML-US-CAT-01-001]** (Story: US-CAT-01, role: requirement_owner) Illustrates a released criterion for Prisma model Category with unique index on slug and optional parent_category_id self-relation (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-CAT-01-002"></a>**[ML-US-CAT-01-002]** (Story: US-CAT-01, role: requirement_owner) Illustrates a released criterion for NestJS DTO validation checking that name is non-empty and slug conforms to slug format rules (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-CAT-01-003"></a>**[ML-US-CAT-01-003]** (Story: US-CAT-01, role: requirement_owner) Illustrates a released criterion for POST /api/categories endpoint returning standard 201 Created and checking for slug uniqueness (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-CAT-01-005"></a>**[ML-US-CAT-01-005]** (Story: US-CAT-01, role: requirement_owner) Illustrates a released criterion for TypeScript interfaces Category and CreateCategoryInput representing catalog data structures (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-CAT-01-007"></a>**[ML-US-CAT-01-007]** (Story: US-CAT-01, role: requirement_owner) Illustrates a released criterion for New Category React modal form using React Hook Form and Zod to validate name/slug constraints (evidence: documentation-example; commit: eb00ef5).
-* **Technical implementation support for Product Management (US-PROD-01):**
-  * <a id="ML-US-PROD-01-001"></a>**[ML-US-PROD-01-001]** (Story: US-PROD-01, role: requirement_owner) Illustrates a released criterion for Prisma model Product with unique constraint on uppercase sku and foreign key connection to Category (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-PROD-01-002"></a>**[ML-US-PROD-01-002]** (Story: US-PROD-01, role: requirement_owner) Illustrates a released criterion for custom validator class checking that base_price is a valid positive decimal strictly greater than 0 (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-PROD-01-004"></a>**[ML-US-PROD-01-004]** (Story: US-PROD-01, role: requirement_owner) Illustrates a released criterion for product list table displaying SKU, Name, Base Price, and Category status badges (evidence: documentation-example; commit: eb00ef5).
-  * <a id="ML-US-PROD-01-006"></a>**[ML-US-PROD-01-006]** (Story: US-PROD-01, role: requirement_owner) Illustrates a released criterion for client-side validation logic forcing users to enter a numeric value > 0 for base_price before form submission (evidence: documentation-example; commit: eb00ef5).
+## 1.0.0
 
-### Added
-* Initial deployable monolith release.
+Deliver Catalog and Inventory in a single boundary.
+
+## 1.0.1
+
+Restore rejection of inactive categories.
+
+```yaml
+boundary: "monolith"
+releases:
+  - version: "1.0.0"
+    build: "catalog-monolith-ci-100"
+    sequence: 1
+    scope: "catalog::PROD-CATALOG"
+    approval_scope: "catalog::PROD-CATALOG"
+    product_version: "1.0"
+    change: "Deliver Catalog and Inventory in a single boundary."
+    features:
+      - id: "catalog::F-002"
+        version: "v1.0"
+        frd:
+          id: "catalog::FRD-001"
+          repository: "documentation-blueprint"
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: "example/pattern-c-monolith/docs/frd/FRD-001.md"
+          requirement: "catalog::FR-002-03"
+      - id: "inventory::F-INV-001"
+        version: "v1.0"
+        frd:
+          id: "inventory::FRD-INV-001"
+          repository: "documentation-blueprint"
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: "example/workspace-domain-distributed/inventory/frd/FRD-001.md"
+          requirement: "inventory::FR-INV-001-01"
+    verification:
+      - criterion: "monolith::VC-001"
+        evidence: "monolith-baseline"
+      - criterion: "monolith::VC-002"
+        evidence: "monolith-baseline"
+  - version: "1.0.1"
+    build: "catalog-monolith-ci-122"
+    sequence: 4
+    scope: "monolith-category-hotfix"
+    approval_scope: "catalog::PROD-CATALOG"
+    product_version: "1.0"
+    change: "Restore rejection of inactive categories."
+    features:
+      - id: "catalog::F-002"
+        version: "v1.0"
+        frd:
+          id: "catalog::FRD-001"
+          repository: "documentation-blueprint"
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: "example/pattern-c-monolith/docs/frd/FRD-001.md"
+          requirement: "catalog::FR-002-03"
+      - id: "inventory::F-INV-001"
+        version: "v1.0"
+        frd:
+          id: "inventory::FRD-INV-001"
+          repository: "documentation-blueprint"
+          commit: "8491f2be1b43916325ad2210a7714b4c6fccf67e"
+          path: "example/workspace-domain-distributed/inventory/frd/FRD-001.md"
+          requirement: "inventory::FR-INV-001-01"
+    verification:
+      - criterion: "monolith::VC-003"
+        evidence: "monolith-hotfix"
+```

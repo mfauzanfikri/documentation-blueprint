@@ -1,56 +1,34 @@
 ---
 document_id: FEATURE-CATALOGUE
 document_type: feature_catalogue
-document_version: "1.0"
-blueprint_version: 5
-product_id: PROD-CATALOG
-product_version: "1.0"
+namespace: catalog
+document_version: "1.1"
+blueprint_version: 6
 status: active
-scope:
-  kind: product
-  id: PROD-CATALOG
-authority: feature_inventory
-owner: Product Architecture
-last_updated: "2026-09-09"
----
-# Feature Catalogue - Product Catalog Service
-
-**Product Version:** 1.0
-**Status:** active
-
-This catalogue serves as the product-wide inventory and registry for feature identity, history, and version governance.
-
 ---
 
-## 1. Feature Universe Registry
+# Catalog feature catalogue
 
-| Feature ID | Feature Name | Current Version | Status | Primary Capability |
-| :--- | :--- | :--- | :--- | :--- |
-| **F-001** | Category Hierarchy Management | v1.0 | active | PC-01 |
-| **F-002** | Product Master Management | v1.0 | active | PC-02 |
+The [product capability definitions](02_PRD.md) identify the outcomes behind Catalog and Inventory.
 
----
+| Feature | Current definition | Product capability |
+| --- | --- | --- |
+| `catalog::F-002` | `v1.1` | `catalog::PC-001` |
+| `inventory::F-INV-001` | `v1.0` | `inventory::PC-001` |
 
-## 2. Feature Specifications & Version History
+## Definition history
 
-### F-001: Category Hierarchy Management
-* **Description:** Manages hierarchical product categories, parent-child taxonomies, automated slug generation, and safe soft-deletion lifecycle.
-* **Current Version:** v1.0
-* **Status:** active
+| Feature | Definition | Behavioral change and source |
+| --- | --- | --- |
+| `catalog::F-002` | `v1.0` | Active-category assignment and positive base pricing. See [Catalog FRD](frd/catalog.md) and the Git revision pinned by the approved scope. |
+| `catalog::F-002` | `v1.1` | Retains the v1.0 rules and adds SKU whitespace normalization (`FR-004`). See [Catalog FRD](frd/catalog.md). |
+| `inventory::F-INV-001` | `v1.0` | Restrict stock adjustments to an authorized warehouse manager. See [Inventory FRD](frd/FRD-INV-001.md). |
 
-#### Version History
-| Version | Date | Change Summary | Change Type | Active in MVP / Product |
-| :--- | :--- | :--- | :--- | :--- |
-| v1.0 | 2026-06-01 | Initial category hierarchy definition, slugs, and soft-delete governance. | Major | MVP-001 (Product 1.0) |
+## Target versions by delivery scope
 
----
-
-### F-002: Product Master Management
-* **Description:** Manages standard product master records, uppercase SKU formatting, decimal pricing constraints, and category association validation.
-* **Current Version:** v1.0
-* **Status:** active
-
-#### Version History
-| Version | Date | Change Summary | Change Type | Active in MVP / Product |
-| :--- | :--- | :--- | :--- | :--- |
-| v1.0 | 2026-06-01 | Initial product master entity, SKU validation, and base pricing rules. | Major | MVP-001 (Product 1.0) |
+| Feature | Definition | Delivery scope | Target versions |
+| --- | --- | --- | --- |
+| `catalog::F-002` | `v1.0` | `catalog::MVP-001` | `backend:1.0.0` |
+| `inventory::F-INV-001` | `v1.0` | `catalog::MVP-001` | `frontend:1.0.0` |
+| `catalog::F-002` | `v1.1` | `catalog::MVP-002` | `backend:1.2.0` |
+| `catalog::F-002` | `v1.0` | `catalog-category-hotfix` | `backend:1.0.1` |

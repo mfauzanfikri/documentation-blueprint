@@ -1,114 +1,115 @@
 ---
-blueprint_version: 5
-schema_version: 1.0
-
-product:
-  id: PROD-CATALOG-MONOLITH
-  name: Product Catalog Monolith
-  version: "1.0"
-  status: active
-
-topology:
-  pattern: pattern-c-monolith
+blueprint_version: 6
+schema_version: 1
+project_id: catalog
+adoption:
+  kind: brownfield
   mvp_mode: collapsed
-
+  topology: monolith
+spec_repository: catalog-workspace
+repositories:
+  - id: catalog-workspace
+  - id: documentation-blueprint
 documents:
-  - id: BRD-001
+  - namespace: catalog
+    id: BRD-001
     type: brd
+    document_version: "1.0"
+    repository: catalog-workspace
     path: docs/01_BRD.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: approved
-  - id: PRD-001
+  - namespace: catalog
+    id: PRD-001
     type: prd
+    document_version: "1.0"
+    repository: catalog-workspace
     path: docs/02_PRD.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: approved
-  - id: FEATURE-CATALOGUE
+  - namespace: catalog
+    id: FEATURE-CATALOGUE
     type: feature_catalogue
+    document_version: "1.1"
+    repository: catalog-workspace
     path: docs/03_Feature_Catalogue.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: active
-  - id: FRD-001
+  - namespace: inventory
+    id: FRD-INV-001
     type: frd
-    path: docs/frd/FRD-001.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: approved
-  - id: USER-STORIES
+    document_version: "1.1"
+    repository: catalog-workspace
+    path: docs/frd/FRD-INV-001.md
+  - namespace: catalog
+    id: USER-STORIES
     type: user_stories
+    document_version: "1.0"
+    repository: catalog-workspace
     path: docs/06_User_Stories.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: active
-  - id: ARCHITECTURE
+  - namespace: catalog
+    id: ARCHITECTURE
     type: architecture
+    document_version: "1.0"
+    repository: catalog-workspace
     path: docs/07_Architecture.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: approved
-  - id: TECHNICAL-STANDARDS
+  - namespace: catalog
+    id: TECHNICAL-STANDARDS
     type: technical_standards
+    document_version: "1.0"
+    repository: catalog-workspace
     path: docs/08_Technical_Standards.md
+  - namespace: catalog
+    id: FRD-001
+    type: frd
+    document_version: "1.1"
+    repository: catalog-workspace
+    path: docs/frd/FRD-001.md
+  - namespace: monolith
+    id: ROADMAP
+    type: roadmap
     document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: active
-  - id: DECISION-LOG
-    type: decision_log
-    path: docs/09_Decision_Log.md
-    document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: active
-  - id: CHANGELOG
+    repository: catalog-workspace
+    path: ROADMAP.md
+  - namespace: monolith
+    id: CHANGELOG
     type: changelog
-    path: docs/CHANGELOG.md
     document_version: "1.0"
-    scope_kind: product
-    scope_id: PROD-CATALOG-MONOLITH
-    product_version: "1.0"
-    status: active
-
-navigation:
-  active_frd_id: FRD-001
-
-product_scope:
-  features:
-    - id: F-001
-      major_version: v1
-      resolved_minor_version: v1.0
-    - id: F-002
-      major_version: v1
-      resolved_minor_version: v1.0
-
-components:
-  product-catalog-monolith:
-    type: monolith
-    deployable: true
-    version: "1.0.0"
+    repository: catalog-workspace
+    path: CHANGELOG.md
+  - namespace: catalog
+    id: VERIFICATION
+    type: verification
+    document_version: "1.0"
+    repository: catalog-workspace
+    path: docs/VERIFICATION.md
+  - namespace: catalog
+    id: DEPLOYMENTS
+    type: deployment_history
+    document_version: "1.0"
+    repository: catalog-workspace
+    path: docs/DEPLOYMENTS.md
+execution_boundaries:
+  - id: monolith
+    repository: catalog-workspace
     path: .
-    compatible_product_versions: ["1.0"]
+    type: application
+    deployable: true
 ---
 
-# Documentation Map - Product Catalog Monolith
+# Catalog documentation map
 
-This project adheres to the **Documentation Blueprint Version 5** standard under **Collapsed MVP Mode**.
-Because this monolith is delivered as a single coherent increment, `04_MVP.md` is not applicable and omitted.
-The FRD scopes features directly from the Feature Catalogue for Product Version 1.0.
+Adoption is brownfield, MVP mode is collapsed, and topology is monolith. The active registry resolves files from this workspace. The `documentation-blueprint` repository ID locates Git history imported by the staged example.
+
+| ID | Version | Document |
+| --- | --- | --- |
+| `catalog::BRD-001` | `1.0` | [brd](docs/01_BRD.md) |
+| `catalog::PRD-001` | `1.0` | [prd](docs/02_PRD.md) |
+| `catalog::FEATURE-CATALOGUE` | `1.1` | [feature catalogue](docs/03_Feature_Catalogue.md) |
+| `inventory::FRD-INV-001` | `1.1` | [frd](docs/frd/FRD-INV-001.md) |
+| `catalog::USER-STORIES` | `1.0` | [user stories](docs/06_User_Stories.md) |
+| `catalog::ARCHITECTURE` | `1.0` | [architecture](docs/07_Architecture.md) |
+| `catalog::TECHNICAL-STANDARDS` | `1.0` | [technical standards](docs/08_Technical_Standards.md) |
+| `catalog::FRD-001` | `1.1` | [frd](docs/frd/FRD-001.md) |
+| `monolith::ROADMAP` | `1.0` | [roadmap](ROADMAP.md) |
+| `monolith::CHANGELOG` | `1.0` | [changelog](CHANGELOG.md) |
+| `catalog::VERIFICATION` | `1.0` | [verification](docs/VERIFICATION.md) |
+| `catalog::DEPLOYMENTS` | `1.0` | [deployment history](docs/DEPLOYMENTS.md) |
+
+| Boundary | Type | Location |
+| --- | --- | --- |
+| `monolith` | `application` | [.](.) |
