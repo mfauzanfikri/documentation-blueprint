@@ -4,7 +4,7 @@ All notable changes to the Documentation Blueprint framework will be documented 
 
 ---
 
-## [6] - Unreleased
+## [6] - 2026-12-15
 
 ### Added
 

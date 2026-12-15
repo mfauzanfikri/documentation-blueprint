@@ -12,7 +12,7 @@ This repository serves strictly as a **central master distributor** for document
 
 For all rules and instructions regarding how to structure, write, and version documentation inside individual projects, go directly to the active blueprint:
 
-* **[Version 6 Master Blueprint (Unreleased)](./00_Documentation_Blueprint.md):** Covers feature and delivery scope, maintenance, release and deployment evidence, the project registry, and official Database Schema and External API contracts.
+* **[Version 6 Master Blueprint](./00_Documentation_Blueprint.md)** covers feature and delivery scope, maintenance, release and deployment evidence, the project registry, and official Database Schema and External API contracts.
 * **Version 6 Reference Examples:**
   * **[Pattern A: Multi-Repository Layout](./example/pattern-a-multi-repo/):** Decoupled specification and execution-boundary repositories.
   * **[Pattern B: Single-Repository Monorepo Layout](./example/pattern-b-monorepo/):** Central `/docs/` specs with multiple execution boundaries under one workspace.
@@ -33,7 +33,7 @@ This repository is structured as follows, adhering to explicit naming convention
 
 ```text
 documentation-blueprint/
-├── 00_Documentation_Blueprint.md  # Version 6 master (unreleased)
+├── 00_Documentation_Blueprint.md  # Version 6 master
 ├── CHANGELOG.md                  # Central history of framework upgrades (Major-only)
 ├── README.md                     # Repository entrypoint guide (this file)
 ├── example/                      # Container for active reference implementations
@@ -122,8 +122,8 @@ To officially publish the new centralized standard:
 
 ## Current Release State
 
-* **Version 6 (Unreleased):** The candidate [master blueprint](./00_Documentation_Blueprint.md), [five reference layouts](./example/), and [unreleased changes](./CHANGELOG.md#6---unreleased) are available in this working tree.
-* **Latest Published Release (Version 5):** The master and examples from tag `v5` are preserved in [archive/v5/](./archive/v5/).
+* **Version 6** is the current release. See the [master blueprint](./00_Documentation_Blueprint.md), [five reference layouts](./example/), and [release notes](./CHANGELOG.md#6---2026-12-15).
+* **Archived Release (Version 5).** The master and examples from tag `v5` are preserved in [archive/v5/](./archive/v5/).
 * **Archived Release (Version 4):** Framework Version 4 is frozen and archived inside [archive/v4/](./archive/v4/).
 * **Archived Release (Version 3):** Framework Version 3 is frozen and archived inside [archive/v3/](./archive/v3/).
 * **Archived Release (Version 2):** Framework Version 2 is frozen and archived inside [archive/v2/](./archive/v2/).
@@ -143,7 +143,7 @@ The central blueprint framework uses **Major-only versioning** (e.g. `5`, `6`).
 ## Metadata & Copyright
 
 * **Framework:** Product-Centric Specs & Execution Boundary Documentation Framework
-* **Release Candidate:** Version 6 (Unreleased)
+* **Current Version:** Version 6
 * **Author:** [@mfauzanfikri](https://github.com/mfauzanfikri)
 * **License:** MIT
 * **Copyright:** (c) 2026 mfauzanfikri. All rights reserved.

@@ -1,6 +1,6 @@
 # Documentation Blueprint V6 — Maintenance and Evolution
 
-Stages A through E cover identity, delivery scope, the release lifecycle, the project registry, contracts, local documentation validation, and project bootstrap. This V6 master is active in the distributor working tree. V5 remains the latest published release.
+Version 6 covers artifact identity, delivery scope, maintenance, release and deployment, the project registry, official contracts, local documentation validation, and project bootstrap.
 
 The reference examples include [Pattern A with separate repositories](example/pattern-a-multi-repo/README.md), [Pattern B with MVPs](example/pattern-b-monorepo/README.md), [Pattern C without MVPs](example/pattern-c-monolith/README.md), [distributed specification boundaries](example/distributed-specification-boundaries/README.md), and a [domain-distributed workspace](example/workspace-domain-distributed/README.md).
 
